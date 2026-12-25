@@ -68,7 +68,7 @@ class LxQuizEngine @Inject constructor() {
                     lowerExplanation.contains(depNameLower) || 
                     lowerExplanation.contains(dep.id.replace("_", " "))
 
-            if (isCorrect && (isMentioned || lowerExplanation.length > 15)) {
+            if (isCorrect && (isMentioned || (lowerExplanation.length > 15))) {
                 newStrong.add(dep.name)
                 newUntested.remove(dep.name)
             } else if (explanationText.isNotBlank()) {

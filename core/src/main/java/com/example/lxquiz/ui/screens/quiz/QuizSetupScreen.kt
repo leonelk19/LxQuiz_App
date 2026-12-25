@@ -42,9 +42,7 @@ fun QuizSetupScreen(
     // Retrieve user's saved subjects from sign-up profile or fall back to curriculum default
     val subjects = remember(profile) {
         val enrolled = profile?.selectedSubjects?.filter { it.isNotBlank() } ?: emptyList()
-        if (enrolled.isNotEmpty()) {
-            enrolled
-        } else {
+        enrolled.ifEmpty {
             val country = profile?.countryId?.takeIf { it.isNotBlank() } ?: "US"
             val level = profile?.educationLevel ?: EducationLevel.SECONDARY
             val subLevel = profile?.subLevelId?.takeIf { it.isNotBlank() } ?: "g10"
