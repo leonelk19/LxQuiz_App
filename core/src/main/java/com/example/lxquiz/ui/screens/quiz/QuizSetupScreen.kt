@@ -44,10 +44,11 @@ fun QuizSetupScreen(
         val enrolled = profile?.selectedSubjects?.filter { it.isNotBlank() } ?: emptyList()
         enrolled.ifEmpty {
             val country = profile?.countryId?.takeIf { it.isNotBlank() } ?: "US"
+            val language = profile?.languageId?.takeIf { it.isNotBlank() } ?: "en"
             val level = profile?.educationLevel ?: EducationLevel.SECONDARY
             val subLevel = profile?.subLevelId?.takeIf { it.isNotBlank() } ?: "g10"
             val section = profile?.sectionId?.takeIf { it.isNotBlank() } ?: "sci"
-            repository.getSubjects(country, level, subLevel, section).map { it.name }
+            repository.getSubjects(country, level, subLevel, section, language).map { it.name }
         }
     }
 
