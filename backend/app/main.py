@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from strawberry.fastapi import GraphQLRouter
 from app.graphql.schema import schema
+from app.routers import auth_users, assistant
 
 app = FastAPI(
     title="Lxquiz Backend API",
@@ -12,6 +13,8 @@ graphql_app = GraphQLRouter(schema)
 
 # Routes
 app.include_router(graphql_app, prefix="/graphql")
+app.include_router(auth_users.router)
+app.include_router(assistant.router)
 
 @app.get("/")
 async def root():
